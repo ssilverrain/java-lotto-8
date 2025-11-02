@@ -1,9 +1,18 @@
 package lotto.service;
 
+import java.util.ArrayList;
 import java.util.List;
 import lotto.domain.Lotto;
+import lotto.domain.Rank;
+import lotto.domain.WinningLotto;
 
 public class LottoService {
+    private List<Lotto> issuedLottos = new ArrayList<>();
+
+    public List<Rank> calculateResults(WinningLotto winningLotto) {
+        return List.of(); // 이후 구현 예정
+    }
+
     public List<Lotto> issueLottos(int purchaseAmount) {
         validatePurchaseAmount(purchaseAmount);
         int count = purchaseAmount / 1000;
@@ -14,6 +23,10 @@ public class LottoService {
         if (amount <= 0 || amount % 1000 != 0) {
             throw new IllegalArgumentException("[ERROR] 구입 금액은 1000원 단위여야 합니다.");
         }
+    }
+
+    public void setIssuedLottos(List<Lotto> issuedLottos) {
+        this.issuedLottos = issuedLottos;
     }
 
     public void inputWinningNumbers() {}
