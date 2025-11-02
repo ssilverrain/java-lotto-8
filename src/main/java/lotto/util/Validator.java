@@ -42,4 +42,15 @@ public class Validator {
         }
     }
 
+    public static void validateBonusNumber(List<Integer> numbers, int bonusNumber) {
+        Set<Integer> unique = new HashSet<>(numbers);
+        if (unique.contains(bonusNumber)) {
+            throw new IllegalArgumentException(ERROR_PREFIX + " 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
+        }
+
+        if (bonusNumber < MIN_NUMBER || bonusNumber > MAX_NUMBER) {
+            throw new IllegalArgumentException(ERROR_PREFIX + " 보너스 번호는 1~45 사이여야 합니다.");
+        }
+    }
+
 }
