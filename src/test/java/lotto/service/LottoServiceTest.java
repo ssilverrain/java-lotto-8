@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import lotto.domain.Lotto;
 import lotto.domain.Rank;
 import lotto.domain.WinningLotto;
+
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -43,8 +44,16 @@ class LottoServiceTest {
                 new Lotto(List.of(1, 2, 3, 4, 5, 6)), // 1등
                 new Lotto(List.of(1, 2, 3, 4, 5, 7)), // 2등 (보너스 일치)
                 new Lotto(List.of(1, 2, 3, 4, 5, 8)), // 3등
-                new Lotto(List.of(10, 11, 12, 13, 14, 15)) // 낙첨
+                new Lotto(List.of(1, 2, 3, 4, 10, 11)), //4등
+                new Lotto(List.of(1, 2, 3, 10, 11, 12)), //5등
+                new Lotto(List.of(1, 2, 3, 4, 7, 8)), // 4개 + 보너스 번호 포함 → 4등
+                new Lotto(List.of(1, 2, 3, 7, 8, 9)), // 3개 + 보너스 번호 포함 → 5등
+                new Lotto(List.of(1, 2, 7, 10, 11, 12)), // 2개 + 보너스 번호 포함 → 낙첨
+                new Lotto(List.of(1, 7, 10, 11, 12, 13)), // 1개 + 보너스 번호 포함 → 낙첨
+                new Lotto(List.of(7, 8, 9, 10, 11, 12)), // 보너스만 일치 → 낙첨
+                new Lotto(List.of(10, 11, 12, 13, 14, 15)) // 전부 불일치 → 낙첨
         );
+
         service.setIssuedLottos(purchased);
 
         WinningLotto winning = new WinningLotto(List.of(1, 2, 3, 4, 5, 6), 7);
@@ -54,7 +63,8 @@ class LottoServiceTest {
 
         // then
         assertThat(results).containsExactly(
-                Rank.FIRST, Rank.SECOND, Rank.THIRD, Rank.NONE
+                Rank.FIRST, Rank.SECOND, Rank.THIRD, Rank.FOURTH, Rank.FIFTH, Rank.FOURTH,
+                Rank.FIFTH, Rank.NONE, Rank.NONE, Rank.NONE, Rank.NONE
         );
     }
 }
