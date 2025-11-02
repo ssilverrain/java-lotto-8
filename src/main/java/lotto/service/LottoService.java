@@ -10,7 +10,15 @@ public class LottoService {
     private List<Lotto> issuedLottos = new ArrayList<>();
 
     public List<Rank> calculateResults(WinningLotto winningLotto) {
-        return List.of(); // 이후 구현 예정
+        List<Rank> results = new ArrayList<>();
+        for (Lotto lotto : issuedLottos) {
+            int matchCount = (int) lotto.getNumbers().stream()
+                    .filter(winningLotto.getNumbers()::contains)
+                    .count();
+            boolean bonusMatch = lotto.getNumbers().contains(winningLotto.getBonusNumber());
+            results.add(Rank.valueOf(matchCount, bonusMatch));
+        }
+        return results;
     }
 
     public List<Lotto> issueLottos(int purchaseAmount) {
