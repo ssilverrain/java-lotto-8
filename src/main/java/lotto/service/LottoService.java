@@ -27,6 +27,18 @@ public class LottoService {
         }
     }
 
+    public List<Rank> calculateResults(WinningLotto winningLotto) {
+        List<Rank> results = new ArrayList<>();
+        for (Lotto lotto : issuedLottos) {
+            int matchCount = (int) lotto.getNumbers().stream()
+                    .filter(winningLotto.getNumbers()::contains)
+                    .count();
+            boolean bonusMatch = lotto.getNumbers().contains(winningLotto.getBonusNumber());
+            results.add(Rank.valueOf(matchCount, bonusMatch));
+        }
+        return results;
+    }
+
     public Map<Rank, Integer> calculateStatistics(WinningLotto winningLotto) {
         Map<Rank, Integer> statistics = new HashMap<>();
 
