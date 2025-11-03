@@ -12,7 +12,13 @@ public class InputView {
 
     public int readPurchaseAmount() {
         System.out.println(INPUT_PURCHASE_AMOUNT);
-        return Integer.parseInt(Console.readLine());
+        String input = Console.readLine();
+
+        try {
+            return Integer.parseInt(input);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("[ERROR] 구입 금액은 숫자만 입력할 수 있습니다.");
+        }
     }
 
     public List<Integer> readWinningNumbers() {
