@@ -4,6 +4,7 @@ import lotto.domain.Lotto;
 import lotto.domain.Rank;
 import lotto.domain.WinningLotto;
 import lotto.service.LottoService;
+import lotto.util.Validator;
 import lotto.view.InputView;
 import lotto.view.OutputView;
 
@@ -43,11 +44,27 @@ public class LottoController {
     }
 
     private WinningLotto readWinningLottoSafely() {
+        List<Integer> winningNumbers = readWinningNumbersSafely();
+        int bonusNumber = readBonusNumberSafely(winningNumbers);
+        return new WinningLotto(winningNumbers, bonusNumber);
+    }
+
+    private List<Integer> readWinningNumbersSafely() {
         while (true) {
             try {
-                List<Integer> winningNumbers = inputView.readWinningNumbers();
+                return inputView.readWinningNumbers();
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
+    private int readBonusNumberSafely(List<Integer> winningNumbers) {
+        while (true) {
+            try {
                 int bonusNumber = inputView.readBonusNumber();
-                return new WinningLotto(winningNumbers, bonusNumber);
+                Validator.validateBonusNumber(winningNumbers, bonusNumber);
+                return bonusNumber;
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }
