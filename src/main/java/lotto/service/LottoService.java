@@ -3,10 +3,13 @@ package lotto.service;
 import java.util.ArrayList;
 import java.util.List;
 import lotto.domain.Lotto;
+import lotto.domain.LottoMachine;
 import lotto.domain.Rank;
 import lotto.domain.WinningLotto;
 
 public class LottoService {
+    private final LottoMachine lottoMachine = new LottoMachine();
+
     private List<Lotto> issuedLottos = new ArrayList<>();
 
     public List<Rank> calculateResults(WinningLotto winningLotto) {
@@ -24,7 +27,8 @@ public class LottoService {
     public List<Lotto> issueLottos(int purchaseAmount) {
         validatePurchaseAmount(purchaseAmount);
         int count = purchaseAmount / 1000;
-        return List.of(); // 이후 로또 발행 로직 추가 예정
+
+        return lottoMachine.generateLottos(count);
     }
 
     private void validatePurchaseAmount(int amount) {
