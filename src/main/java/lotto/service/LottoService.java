@@ -53,7 +53,4 @@ public class LottoService {
     public void setIssuedLottos(List<Lotto> issuedLottos) {
         this.issuedLottos = issuedLottos;
     }
-
-    public void inputWinningNumbers() {}
-    public String calculateResult() { return ""; }
 }
